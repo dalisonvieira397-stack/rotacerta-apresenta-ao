@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Certa — Sistema de cobrança porta a porta no celular</title>
+<meta name="description" content="Troque a caderneta pelo celular. O Rota Certa organiza as fichas de crediário, a rota de cada cobrador, a baixa dos pagamentos em Pix e dinheiro e a conferência do fim do dia.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#23714F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rota Certa — cobrança porta a porta no celular">
+<meta property="og:description" content="Fichas, rota por bairro, baixa em Pix e dinheiro e conferência do dia. Sem caderneta e sem conta no papel.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323714F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rota Certa",
+  "applicationCategory": "BusinessApplication", "operatingSystem": "Android, iPhone, Windows, Mac (navegador)",
+  "description": "Sistema de cobrança porta a porta: fichas de crediário, rota por bairro, baixa em Pix e dinheiro e conferência do dia.",
+  "inLanguage": "pt-BR" }
+</script>
+<style>
+  :root{
+    --brand:#23714F; --brand-dark:#185237; --brand-soft:#E6F1EB; --brand-softer:#F3F8F5;
+    --ink:#14211B; --ink-soft:#56645D; --line:#DCE5E0; --paper:#FBFAF5; --surface:#fff;
+    --amber:#E9A23B; --red:#B4412F; --radius:18px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color:var(--ink); background:var(--paper); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; }
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 22px; }
+  .btn{ display:inline-flex; align-items:center; gap:9px; border-radius:999px; padding:14px 24px; font-weight:700; font-size:1rem; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn.prim{ background:var(--brand); color:#fff; box-shadow:0 10px 24px -10px rgba(35,113,79,.7); }
+  .btn.prim:hover{ background:var(--brand-dark); }
+  .btn.wpp{ background:#1FA855; color:#fff; box-shadow:0 10px 24px -10px rgba(31,168,85,.7); }
+  .btn.sec{ background:transparent; border-color:var(--line); color:var(--ink); }
+  .btn.sec:hover{ border-color:var(--brand); }
+  .btn svg{ width:20px; height:20px; flex:0 0 auto; }
+
+  /* topo */
+  header{ position:sticky; top:0; z-index:20; background:rgba(251,250,245,.88); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  header.rolou{ border-color:var(--line); }
+  .topo{ display:flex; align-items:center; gap:22px; height:70px; }
+  .marca{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; text-decoration:none; letter-spacing:-.01em; }
+  .marca i{ width:36px; height:36px; border-radius:10px; background:var(--brand); color:#fff; display:grid; place-items:center; font-style:normal; font-size:.9rem; letter-spacing:.02em; }
+  nav{ display:flex; gap:24px; margin-left:auto; font-size:.95rem; font-weight:600; color:var(--ink-soft); }
+  nav a{ text-decoration:none; } nav a:hover{ color:var(--brand); }
+  .topo .btn{ padding:10px 18px; font-size:.92rem; }
+  .entrar{ font-weight:700; font-size:.92rem; text-decoration:none; color:var(--brand); }
+
+  /* hero */
+  .hero{ padding:64px 0 40px; position:relative; overflow:hidden; }
+  .hero .wrap{ display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  .selo{ display:inline-flex; align-items:center; gap:8px; background:var(--brand-soft); color:var(--brand-dark); font-weight:700; font-size:.85rem; padding:7px 14px; border-radius:999px; }
+  .selo b{ width:8px; height:8px; border-radius:50%; background:var(--brand); }
+  h1{ font-size:clamp(2.3rem, 5vw, 3.7rem); line-height:1.06; letter-spacing:-.035em; margin:18px 0 18px; font-weight:800; }
+  h1 em{ font-style:normal; color:var(--brand); position:relative; white-space:nowrap; }
+  h1 em::after{ content:''; position:absolute; left:0; right:0; bottom:.06em; height:.16em; background:var(--amber); opacity:.45; border-radius:4px; z-index:-1; }
+  .hero p.lead{ font-size:1.18rem; color:var(--ink-soft); max-width:560px; margin:0 0 28px; }
+  .ctas{ display:flex; gap:12px; flex-wrap:wrap; }
+  .provas{ display:flex; gap:22px; flex-wrap:wrap; margin-top:30px; font-size:.92rem; color:var(--ink-soft); font-weight:600; }
+  .provas span{ display:flex; align-items:center; gap:7px; }
+  .provas svg{ width:18px; height:18px; color:var(--brand); }
+
+  /* celular */
+  .cena{ position:relative; display:flex; justify-content:center; }
+  .caderneta{ position:absolute; width:250px; height:330px; left:-10px; top:40px; background:#F4E9C8; border-radius:10px; transform:rotate(-9deg);
+    background-image:repeating-linear-gradient(#F4E9C8 0 27px, #D9C89A 27px 28px); box-shadow:0 20px 40px -20px rgba(0,0,0,.35); padding:22px 20px; color:#6E5A2E; font-family:'IBM Plex Mono', monospace; font-size:.8rem; line-height:28px; }
+  .caderneta s{ opacity:.7; }
+  .caderneta::before{ content:'CADERNETA'; position:absolute; top:-12px; left:18px; background:#B4412F; color:#fff; font-size:.65rem; letter-spacing:.12em; padding:3px 9px; border-radius:4px; font-weight:600; }
+  .fone{ position:relative; width:300px; background:#0F1713; border-radius:42px; padding:12px; box-shadow:0 40px 70px -30px rgba(20,33,27,.55), 0 0 0 1px rgba(0,0,0,.2); transform:rotate(3deg); }
+  .tela{ background:#F4F6F5; border-radius:32px; overflow:hidden; min-height:560px; }
+  .t-topo{ background:linear-gradient(150deg, var(--brand), var(--brand-dark)); color:#fff; padding:28px 18px 18px; }
+  .t-topo small{ opacity:.8; font-size:.72rem; }
+  .t-topo .tot{ font-family:'IBM Plex Mono', monospace; font-size:1.7rem; font-weight:600; margin:6px 0 2px; }
+  .t-topo .lin{ font-size:.72rem; opacity:.9; display:flex; gap:12px; }
+  .barra{ height:6px; border-radius:6px; background:rgba(255,255,255,.25); margin-top:12px; overflow:hidden; }
+  .barra b{ display:block; height:100%; width:0; background:#fff; border-radius:6px; animation:enche 2.4s .4s ease-out forwards; }
+  @keyframes enche{ to{ width:68%; } }
+  .ficha{ background:#fff; margin:10px 12px; border-radius:16px; padding:12px 13px; border-left:4px solid var(--amber); box-shadow:0 2px 8px rgba(0,0,0,.05); font-size:.78rem; }
+  .ficha .n{ font-family:'IBM Plex Mono', monospace; color:var(--ink-soft); font-size:.66rem; letter-spacing:.04em; }
+  .ficha h4{ margin:3px 0 1px; font-size:.95rem; }
+  .ficha .v{ font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:1.05rem; margin-top:4px; }
+  .ficha .acoes{ display:flex; gap:6px; margin-top:9px; }
+  .ficha .acoes span{ flex:1; text-align:center; border-radius:9px; padding:7px 0; font-weight:700; font-size:.72rem; border:1px solid var(--line); }
+  .ficha .acoes span.p{ background:var(--brand); color:#fff; border-color:var(--brand); }
+  .ficha.paga{ border-left-color:var(--brand); opacity:.9; }
+  .carimbo{ display:inline-block; margin-top:6px; background:var(--brand-soft); color:var(--brand-dark); font-weight:800; font-size:.66rem; padding:3px 8px; border-radius:6px; letter-spacing:.03em; }
+  .flutua{ position:absolute; right:-18px; bottom:70px; background:#fff; border-radius:16px; padding:12px 15px; box-shadow:0 18px 40px -18px rgba(0,0,0,.35); font-size:.8rem; display:flex; gap:10px; align-items:center; animation:sobe 3.5s ease-in-out infinite; }
+  .flutua i{ width:34px; height:34px; border-radius:50%; background:var(--brand-soft); display:grid; place-items:center; color:var(--brand); font-style:normal; font-weight:800; }
+  @keyframes sobe{ 50%{ transform:translateY(-8px); } }
+
+  /* seções */
+  section{ padding:84px 0; }
+  .tit{ max-width:720px; margin:0 0 44px; }
+  .tit.centro{ margin-left:auto; margin-right:auto; text-align:center; }
+  .tit .eyebrow{ font-family:'IBM Plex Mono', monospace; color:var(--brand); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  h2{ font-size:clamp(1.8rem, 3.5vw, 2.6rem); line-height:1.12; letter-spacing:-.025em; margin:10px 0 12px; }
+  .tit p{ color:var(--ink-soft); font-size:1.08rem; margin:0; }
+
+  .antes-depois{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .lado{ border-radius:var(--radius); padding:30px; }
+  .lado h3{ margin:0 0 16px; font-size:1.2rem; display:flex; align-items:center; gap:10px; }
+  .lado ul{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .lado li{ display:flex; gap:11px; align-items:flex-start; }
+  .lado li svg{ width:20px; height:20px; flex:0 0 auto; margin-top:2px; }
+  .lado.antes{ background:#F6EFE0; color:#5E4A26; }
+  .lado.antes svg{ color:var(--red); }
+  .lado.depois{ background:var(--brand); color:#fff; }
+  .lado.depois svg{ color:#BFE6D0; }
+
+  .passos{ display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; counter-reset:p; }
+  .passo{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; position:relative; }
+  .passo::before{ counter-increment:p; content:counter(p, decimal-leading-zero); font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--brand); font-size:.9rem; background:var(--brand-soft); padding:4px 10px; border-radius:8px; }
+  .passo h3{ margin:16px 0 8px; font-size:1.08rem; }
+  .passo p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
+
+  .recursos{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .rec{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; transition:border-color .2s, transform .2s; }
+  .rec:hover{ border-color:var(--brand); transform:translateY(-3px); }
+  .rec .ic{ width:46px; height:46px; border-radius:13px; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; margin-bottom:14px; }
+  .rec .ic svg{ width:24px; height:24px; }
+  .rec h3{ margin:0 0 6px; font-size:1.05rem; }
+  .rec p{ margin:0; color:var(--ink-soft); font-size:.94rem; }
+
+  .faixa{ background:var(--ink); color:#fff; border-radius:28px; padding:48px; display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:center; }
+  .faixa h2{ color:#fff; margin-top:0; }
+  .faixa p{ color:#B9C6BF; margin:0; }
+  .numeros{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .numeros div{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:18px; }
+  .numeros b{ display:block; font-family:'IBM Plex Mono', monospace; font-size:1.6rem; color:#8FD4AE; }
+  .numeros span{ font-size:.85rem; color:#B9C6BF; }
+
+  .plano{ max-width:760px; margin:0 auto; background:var(--surface); border:2px solid var(--brand); border-radius:28px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:32px; box-shadow:0 30px 60px -40px rgba(35,113,79,.6); }
+  .plano h3{ margin:0; font-size:1.4rem; }
+  .plano .preco{ font-size:2.2rem; font-weight:800; letter-spacing:-.02em; margin:14px 0 4px; color:var(--brand); }
+  .plano .obs{ color:var(--ink-soft); font-size:.92rem; margin:0 0 22px; }
+  .plano ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; font-size:.96rem; }
+  .plano li{ display:flex; gap:10px; }
+  .plano li svg{ width:20px; height:20px; color:var(--brand); flex:0 0 auto; margin-top:2px; }
+
+  .faq{ max-width:780px; margin:0 auto; display:grid; gap:12px; }
+  details{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:0 22px; }
+  details[open]{ border-color:var(--brand); }
+  summary{ cursor:pointer; list-style:none; font-weight:700; padding:19px 0; display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:'+'; font-size:1.4rem; color:var(--brand); font-weight:500; transition:transform .2s; }
+  details[open] summary::after{ transform:rotate(45deg); }
+  details p{ margin:0 0 20px; color:var(--ink-soft); }
+
+  .final{ text-align:center; background:linear-gradient(150deg, var(--brand), var(--brand-dark)); color:#fff; border-radius:28px; padding:64px 28px; }
+  .final h2{ color:#fff; margin-top:0; }
+  .final p{ color:#D2EBDD; font-size:1.1rem; margin:0 auto 28px; max-width:560px; }
+  .final .btn.sec{ color:#fff; border-color:rgba(255,255,255,.4); }
+
+  footer{ padding:40px 0 60px; color:var(--ink-soft); font-size:.9rem; }
+  footer .wrap{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+  footer a{ text-decoration:none; font-weight:600; } footer a:hover{ color:var(--brand); }
+
+  .wpp-fixo{ position:fixed; right:18px; bottom:18px; z-index:30; width:58px; height:58px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; box-shadow:0 12px 28px -8px rgba(0,0,0,.4); transition:transform .15s; }
+  .wpp-fixo:hover{ transform:scale(1.07); }
+  .wpp-fixo svg{ width:30px; height:30px; }
+
+  .surge{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .surge.visto{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } .surge{ opacity:1; transform:none; } }
+
+  @media (max-width: 960px){
+    nav{ display:none; }
+    .hero .wrap, .faixa, .plano{ grid-template-columns:1fr; }
+    .cena{ margin-top:10px; }
+    .passos{ grid-template-columns:1fr 1fr; }
+    .recursos{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 620px){
+    .topo .btn{ display:none; }
+    .entrar{ margin-left:auto; }
+    .hero{ padding-top:36px; }
+    .antes-depois, .passos, .recursos{ grid-template-columns:1fr; }
+    .caderneta{ display:none; }
+    .fone{ transform:none; width:280px; }
+    .flutua{ right:0; }
+    section{ padding:60px 0; }
+    .faixa, .plano{ padding:30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.35-.5.05-.98.24-3.31-.69-2.8-1.1-4.58-3.97-4.72-4.15-.14-.18-1.12-1.49-1.12-2.85 0-1.35.71-2.02.96-2.29.25-.28.55-.35.73-.35l.53.01c.17.01.4-.06.62.48.24.55.8 1.92.87 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.18.69-.8.88-1.08.18-.28.37-.23.62-.14.25.09 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.67-.17 1.35Z"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-11-3.6M5 12.6a10 10 0 0 1 3.3-2M19 12.6a10 10 0 0 0-4-2.3M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></symbol>
+  <symbol id="i-dinheiro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-conferir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-carteira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><path d="M16 14h.01"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-marca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2Z"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+</svg>
+
+<header id="topo">
+  <div class="wrap topo">
+    <a class="marca" href="#"><i>RC</i> Rota Certa</a>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="entrar js-app" href="#">Entrar no sistema</a>
+    <a class="btn wpp js-wpp" href="#" target="_blank" rel="noopener"><svg><use href="#i-wpp"/></svg> Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="selo"><b></b> Feito para quem vende no crediário e cobra de porta em porta</span>
+      <h1>Troque a caderneta pela <em>rota certa</em> no celular.</h1>
+      <p class="lead">Fichas, rota de cada cobrador, baixa em Pix e em dinheiro e a conferência do fim do dia, tudo num lugar só. Você sabe quanto entrou, quanto falta e quem pagou, sem fazer conta no papel.</p>
+      <div class="ctas">
+        <a class="btn wpp js-wpp" href="#" target="_blank" rel="noopener"><svg><use href="#i-wpp"/></svg> Quero conhecer</a>
+        <a class="btn sec" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <div class="provas">
+        <span><svg><use href="#i-check"/></svg> Android e iPhone</span>
+        <span><svg><use href="#i-check"/></svg> Funciona sem internet</span>
+        <span><svg><use href="#i-check"/></svg> Não precisa instalar nada</span>
+      </div>
+    </div>
+    <div class="cena" aria-hidden="true">
+      <div class="caderneta">Maria S. — <s>R$ 20</s><br>João C. — pago?<br>Pedro A. — volta sex<br><s>Lia R. — R$ 15</s><br>Rua 7 nº 40 — ???<br>Total: R$ 1.2?0</div>
+      <div class="fone">
+        <div class="tela">
+          <div class="t-topo">
+            <small>Minha rota de hoje · Centro</small>
+            <div class="tot">R$ 845,00</div>
+            <div class="lin"><span>Pix R$ 310,00</span><span>Dinheiro R$ 535,00</span></div>
+            <div class="barra"><b></b></div>
+          </div>
+          <div class="ficha paga">
+            <div class="n">1º · FICHA Nº 000214 · CENTRO</div>
+            <h4>Maria Silva</h4>
+            <div>Rua das Acácias, 120</div>
+            <span class="carimbo">PAGO · R$ 40,00 · PIX</span>
+          </div>
+          <div class="ficha">
+            <div class="n">2º · FICHA Nº 000187 · CENTRO</div>
+            <h4>Pedro Alves</h4>
+            <div>Rua C, 8 · perto da igreja</div>
+            <div class="v">R$ 25,00</div>
+            <div class="acoes"><span class="p">Dar baixa</span><span>Remarcar</span></div>
+          </div>
+          <div class="ficha">
+            <div class="n">3º · FICHA Nº 000301 · CENTRO</div>
+            <h4>Lia Rocha</h4>
+            <div>Travessa 2, 45</div>
+            <div class="v">R$ 30,00</div>
+            <div class="acoes"><span class="p">Dar baixa</span><span>Remarcar</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="flutua"><i>✓</i><div><b>Fechamento enviado</b><br><span style="color:var(--ink-soft)">Ana · 14 pagas · 3 remarcadas</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px;">
+  <div class="wrap">
+    <div class="tit surge"><span class="eyebrow">Por que mudar</span><h2>O dinheiro não some. A ficha não se perde.</h2><p>Cobrar no papel funciona até o dia em que a conta não fecha. O Rota Certa deixa cada real registrado.</p></div>
+    <div class="antes-depois">
+      <div class="lado antes surge">
+        <h3>Na caderneta</h3>
+        <ul>
+          <li><svg><use href="#i-x"/></svg> Ficha rasgada, molhada ou esquecida em casa</li>
+          <li><svg><use href="#i-x"/></svg> No fim do dia, a conta do cobrador não bate</li>
+          <li><svg><use href="#i-x"/></svg> Ninguém sabe ao certo quem está atrasado</li>
+          <li><svg><use href="#i-x"/></svg> Cliente pede o histórico e começa a procura</li>
+        </ul>
+      </div>
+      <div class="lado depois surge">
+        <h3>Com o Rota Certa</h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg> Todas as fichas no celular, com cópia segura</li>
+          <li><svg><use href="#i-check"/></svg> O sistema mostra quanto o cobrador tem que entregar em dinheiro</li>
+          <li><svg><use href="#i-check"/></svg> Atrasadas separadas e sempre na rota do cobrador</li>
+          <li><svg><use href="#i-check"/></svg> Histórico do cliente enviado pelo WhatsApp em segundos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="tit surge"><span class="eyebrow">Como funciona</span><h2>Do lançamento da ficha ao fechamento do dia</h2><p>Um caminho simples, que o cobrador aprende no primeiro dia.</p></div>
+    <div class="passos">
+      <div class="passo surge"><h3>Você lança a ficha</h3><p>Cliente, endereço, mercadoria, valor total e parcela. Se o cliente já comprou antes, o cadastro aparece na hora.</p></div>
+      <div class="passo surge"><h3>Ela vai para o cobrador certo</h3><p>Cada cobrador tem os bairros dele. A ficha cai na rota de quem atende aquele bairro, na data marcada.</p></div>
+      <div class="passo surge"><h3>O cobrador dá baixa na rua</h3><p>Pagou: Pix ou dinheiro e a próxima data. Não estava: remarca ou passa para o fim da rota. Mesmo sem internet.</p></div>
+      <div class="passo surge"><h3>Você confere e fecha</h3><p>No fim do dia ele envia o fechamento. Você confere o Pix e o dinheiro entregue. Se faltar, vira vale automaticamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="tit surge"><span class="eyebrow">Recursos</span><h2>Tudo o que a cobrança porta a porta precisa</h2><p>Pensado junto com quem cobra na rua todos os dias.</p></div>
+    <div class="recursos">
+      <div class="rec surge"><div class="ic"><svg><use href="#i-mapa"/></svg></div><h3>Rota por bairro</h3><p>O cobrador organiza as fichas na ordem do caminho dele, com atalhos para ligar, mandar WhatsApp e abrir o mapa.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-offline"/></svg></div><h3>Funciona sem internet</h3><p>Caiu o sinal? O cobrador continua dando baixa. Quando a internet volta, tudo é enviado sozinho.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-dinheiro"/></svg></div><h3>Pix e dinheiro separados</h3><p>Você vê na hora quanto entrou em Pix e quanto o cobrador tem nas mãos para entregar.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-conferir"/></svg></div><h3>Conferência do dia</h3><p>Pagas, remarcadas e não visitadas batem com o que saiu de manhã. Diferença no dinheiro vira vale do cobrador.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-carteira"/></svg></div><h3>Prestação de contas</h3><p>Comissão, vales e saldo do cobrador por semana ou por mês, calculados pelo sistema.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-alerta"/></svg></div><h3>Atrasadas e pendências</h3><p>Fichas vencidas, clientes que mudaram e devoluções ficam separados para você resolver.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-msg"/></svg></div><h3>Recibo e histórico no WhatsApp</h3><p>O cliente recebe o recibo do pagamento e, quando pedir, o histórico completo da ficha.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-grafico"/></svg></div><h3>Relatórios e gráficos</h3><p>Quanto cada cobrador recebeu no dia, no período e no mês, com comparação entre eles.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-marca"/></svg></div><h3>Com a cara da sua empresa</h3><p>Seu logo, sua cor e o nome da sua loja no sistema e nos recibos.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-cadeado"/></svg></div><h3>Cada um vê só o que é dele</h3><p>Senha individual. O cobrador vê só a rota dele; o valor da carteira só o administrador vê.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-planilha"/></svg></div><h3>Comece com suas fichas</h3><p>Dá para importar as fichas de uma planilha e fazer backup quando quiser.</p></div>
+      <div class="rec surge"><div class="ic"><svg><use href="#i-fone"/></svg></div><h3>No celular que já tem</h3><p>Android ou iPhone, direto pelo navegador. Dá para pôr o ícone na tela inicial, como um aplicativo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="faixa surge">
+      <div><h2>Feito para crescer com a sua rota</h2><p>Comece com dois cobradores e acrescente outros quando a carteira aumentar. Cada empresa tem o seu próprio acesso, separado das outras.</p></div>
+      <div class="numeros">
+        <div><b>2</b><span>cobradores já inclusos</span></div>
+        <div><b>0</b><span>caderneta para carregar</span></div>
+        <div><b>Pix</b><span>e dinheiro separados no fechamento</span></div>
+        <div><b>24h</b><span>seus dados guardados na nuvem</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="tit centro surge"><span class="eyebrow">Planos</span><h2>Um plano simples, sem surpresa</h2><p>Fale comigo e monte o plano do tamanho da sua equipe.</p></div>
+    <div class="plano surge">
+      <div>
+        <h3>Rota Certa</h3>
+        <div class="preco">Consulte</div>
+        <p class="obs">Mensalidade com 2 cobradores inclusos. Cobrador extra à parte.</p>
+        <a class="btn wpp js-wpp" href="#" target="_blank" rel="noopener"><svg><use href="#i-wpp"/></svg> Pedir valores</a>
+      </div>
+      <ul>
+        <li><svg><use href="#i-check"/></svg> Acesso do administrador</li>
+        <li><svg><use href="#i-check"/></svg> 2 cobradores com senha própria</li>
+        <li><svg><use href="#i-check"/></svg> Milhares de fichas por cobrador</li>
+        <li><svg><use href="#i-check"/></svg> Conferência do dia e prestação de contas</li>
+        <li><svg><use href="#i-check"/></svg> Recibos e histórico pelo WhatsApp</li>
+        <li><svg><use href="#i-check"/></svg> Relatórios do mês</li>
+        <li><svg><use href="#i-check"/></svg> Ajuda para começar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <div class="tit centro surge"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="surge"><summary>Precisa instalar algum aplicativo?</summary><p>Não. O Rota Certa abre no navegador do celular ou do computador. Se quiser, dá para colocar o ícone na tela inicial e usar como um aplicativo.</p></details>
+      <details class="surge"><summary>E se o cobrador ficar sem internet na rua?</summary><p>Ele continua trabalhando normalmente. As baixas ficam guardadas no celular e são enviadas sozinhas quando a internet voltar.</p></details>
+      <details class="surge"><summary>Quantos cobradores posso ter?</summary><p>O plano já vem com 2. Se precisar de mais, é só acrescentar; cada cobrador extra tem um valor à parte.</p></details>
+      <details class="surge"><summary>Já tenho minhas fichas no papel ou numa planilha. Perco tudo?</summary><p>Não. Você pode importar as fichas de uma planilha ou lançar as que estão no papel, inclusive com o valor que o cliente já pagou antes.</p></details>
+      <details class="surge"><summary>O cobrador consegue ver o faturamento da empresa?</summary><p>Não. Cada cobrador vê só a rota e os clientes dele. Os totais da empresa e da carteira de cada cobrador ficam só com o administrador.</p></details>
+      <details class="surge"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam guardados na nuvem, separados por empresa, e cada pessoa entra com a própria senha. O tratamento segue a Lei Geral de Proteção de Dados (LGPD).</p></details>
+      <details class="surge"><summary>Quanto tempo leva para começar?</summary><p>Em geral, no mesmo dia: eu crio o acesso da sua empresa, você cadastra os cobradores e os bairros e já pode lançar as fichas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="final surge">
+      <h2>Vamos colocar a sua cobrança na rota certa?</h2>
+      <p>Me chame no WhatsApp. Eu mostro o sistema funcionando e tiro todas as suas dúvidas.</p>
+      <div class="ctas" style="justify-content:center;">
+        <a class="btn wpp js-wpp" href="#" target="_blank" rel="noopener"><svg><use href="#i-wpp"/></svg> Falar no WhatsApp</a>
+        <a class="btn sec js-app" href="#">Já sou cliente: entrar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Rota Certa · Sistema de cobrança porta a porta</span>
+    <span><a class="js-app" href="#">Entrar no sistema</a> &nbsp;·&nbsp; <a class="js-wpp" href="#" target="_blank" rel="noopener">Contato</a></span>
+  </div>
+</footer>
+
+<a class="wpp-fixo js-wpp" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wpp"/></svg></a>
+
+<script>
+  // ====== MUDE AQUI ======
+  const WHATSAPP = '5591983117012';            // seu número com 55 + DDD, só números (ex.: 5591988887777)
+  const ENDERECO_DO_SISTEMA = 'https://rotacertaportaaporta.pages.dev';   // endereço onde o sistema abre
+  const MENSAGEM = 'Olá! Vi o site do Rota Certa e quero conhecer o sistema de cobrança.';
+  // =======================
+
+  document.querySelectorAll('.js-wpp').forEach(a => a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAGEM));
+  document.querySelectorAll('.js-app').forEach(a => a.href = ENDERECO_DO_SISTEMA);
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 8), { passive: true });
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.surge').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.surge').forEach(el => el.classList.add('visto'));
+</script>
+</body>
+</html>
